@@ -10,11 +10,24 @@ DOOR='''<g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="r
 <path d="M84 160V30l30 10v120"/>
 <rect x="90" y="42" width="18" height="18"/><rect x="90" y="70" width="18" height="18"/><rect x="90" y="98" width="18" height="18"/><rect x="90" y="126" width="18" height="18"/></g>'''
 open(os.path.join(A,'door.svg'),'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 164" width="118" height="164" color="#F3EFE6">%s</svg>'%DOOR)
-def door_png(path,size,bg='#2B3438',fg='#F3EFE6',pad=0.18):
-    svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-%d -%d %d %d"><rect x="-100" y="-100" width="400" height="400" fill="%s"/><g color="%s">%s</g></svg>'%(30,22,178,208,bg,fg,DOOR)
-    cairosvg.svg2png(bytestring=svg.encode(),write_to=path,output_width=size,output_height=size)
-door_png(os.path.join(A,'favicon-32.png'),32); door_png(os.path.join(A,'favicon-192.png'),192); door_png(os.path.join(A,'apple-touch-icon.png'),180)
-door_png(os.path.join(A,'logo.png'),512)
+# --- iconos a partir del logo ORIGINAL (tarjeta): _fuente/logo-original-tarjeta.jpg
+from PIL import ImageFilter
+SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'logo-original-tarjeta.jpg')
+_g=Image.open(SRC).convert('L').crop((19,22,238,336))          # solo la puerta, sin el marco de la tarjeta
+_m=_g.point(lambda v:0 if (255-v)<55 else min(255,int(((255-v)-55)*2.6)))                # líneas -> máscara
+def logo_img(size,pad=0.12,bg=(43,52,56),fg=(243,239,230),thick=None):
+    H=int(size*(1-2*pad)); W=round(H*_m.width/_m.height); k=4
+    m=_m.resize((W*k,H*k),Image.BICUBIC)
+    t=thick if thick else max(1,round(k*size/110))
+    if t>1: m=m.filter(ImageFilter.MaxFilter(t*2+1 if t*2+1<=9 else 9))
+    m=m.resize((W,H),Image.LANCZOS)
+    im=Image.new('RGB',(size,size),bg); im.paste(Image.new('RGB',m.size,fg),((size-W)//2,(size-H)//2),m); return im
+for n,sz in [('favicon-48',48),('favicon-96',96),('favicon-144',144),('favicon-192',192),('apple-touch-icon',180),('logo',512)]:
+    logo_img(sz).save(os.path.join(A,n+'.png'),optimize=True)
+logo_img(256).save(os.path.join(W,'favicon.ico'),sizes=[(16,16),(32,32),(48,48)])
+for old in ('favicon-32.png',):
+    f=os.path.join(A,old)
+    if os.path.exists(f): os.remove(f)
 if os.path.exists(os.path.join(A,'og-image.jpg')):
     print('og-image.jpg ya existe (foto real): no se sobrescribe'); raise SystemExit
 # og-image provisional con la marca (TTF temporal desde woff2)

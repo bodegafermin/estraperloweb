@@ -349,11 +349,12 @@ BEERS = [
  ("Dougall's IPA4", "", "IPA", "6,4%", ("3,90€", "6,30€", "7,00€"), True),
  ("Garage Soup", "", "NEIPA", "6%", ("4,20€", "6,70€", "7,50€"), False),
  ("Dougall's Leyenda", "", "Extra Special Bitter", "5,8%", ("3,70€", "5,60€", "6,50€"), False),
- ("Collita", "Les Clandestines & La Font del Diable", "Wet Hot Pils", "6%", ("3,70€", "5,60€", "6,50€"), False),
+ ("18/20 Aniversario", "Dougall's & Garage", "West Coast Pils", "6%", ("4€", "6,30€", "7€"), False),
  ("Ogham Fruited Sour", "", {"ca": "Fruited Sour Mango & Fruita de la Passió", "es": "Fruited Sour Mango & Fruta de la Pasión", "en": "Fruited Sour Mango & Passion Fruit"}, "4,8%", ("4,00€", "6,20€", "7,00€"), False),
  ("La Clarita", "Ogham & Estraperlo", "Radler", "2,4%", ("3,50€", "5,40€", "6€"), True),
 ]
-# sin alcohol: (nombre, formato, precio)
+# sin alcohol: (nombre, descripción corta, formato, precio)
 BEERS_NA = [
- ("Einbecker Null Bock", "33 cl", "3,50€"),
+ ("Einbecker Null Bock", "", "33 cl", "3,50€"),
+ ("Clausthaler Amber Dry Hopped", "0,4%", "33 cl", "3,50€"),
 ]

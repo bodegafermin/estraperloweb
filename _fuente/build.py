@@ -7,6 +7,9 @@ e=lambda s: html.escape(s,quote=False)
 IG='<svg class="ig" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
 def pend(s): return re.sub(r'\[PENDIENTE: (.*?)\]',lambda m:'<span class="pend">[PENDIENTE: %s]</span>'%m.group(1),e(s))
 PENDING=[]
+LOCAL='--local' in sys.argv   # python3 build.py --local  -> enlaces a index.html para abrir en Finder (file://)
+LINKS={'ca':{'ca':'./','es':'es/','en':'en/'},'es':{'ca':'../','es':'./','en':'../en/'},'en':{'ca':'../','es':'../es/','en':'./'}}
+LINKS_LOCAL={'ca':{'ca':'index.html','es':'es/index.html','en':'en/index.html'},'es':{'ca':'../index.html','es':'index.html','en':'../en/index.html'},'en':{'ca':'../index.html','es':'../es/index.html','en':'index.html'}}
 def P(s):
     PENDING.extend(re.findall(r'\[PENDIENTE: .*?\]',s)); return pend(s)
 
@@ -39,7 +42,7 @@ def build(lang):
     href={'call':BIZ['phone_tel'],'directions':BIZ['map'],'instagram':BIZ['instagram']}
     btns=''.join(cta[k]%(' primary' if i==0 else '',href[k],e(t['cta'][k])) for i,k in enumerate(HERO_CTAS))
     langs=''.join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>'%(
-        {'ca':{'ca':'index.html','es':'es/index.html','en':'en/index.html'},'es':{'ca':'../index.html','es':'index.html','en':'../en/index.html'},'en':{'ca':'../index.html','es':'../es/index.html','en':'index.html'}}[lang][l],l,l,' aria-current="page"' if l==lang else '',l.upper()) for l in LANGS)
+        (LINKS_LOCAL if LOCAL else LINKS)[lang][l],l,l,' aria-current="page"' if l==lang else '',l.upper()) for l in LANGS)
     # menú
     def items(its): return ''.join('<div class="it%s"><span class="it-n">%s%s</span><span class="it-p">%s</span></div>'%(' c' if '/' in p else '',e(n),('<span class="it-d">%s</span>'%e(d)) if d else '',e(p)) for n,d,p in its)
     secs=MENU[lang]; cat=lambda s:'<div class="cat"><h4>%s</h4>%s</div>'%(e(s[0]),items(s[1]))
@@ -62,16 +65,16 @@ def build(lang):
         return '<div class="beer"><div class="beer-top"><span class="beer-n">%s%s</span></div><span class="beer-m">%s</span><div class="pr">%s</div></div>'%(e(n),('<span class="badge">%s</span>'%e(t['gf_tag'])) if gf and tag else '',P(meta),prs)
     dr=''.join(beer(n,mk,st,a,pr,gf) for n,mk,st,a,pr,gf in BEERS)
     gfl=', '.join(b[0] for b in BEERS if b[5])
-    na=''.join('<div class="beer"><div class="beer-top"><span class="beer-n">%s</span></div><div class="pr"><span data-s="%s">%s</span></div></div>'%(e(n),e(sz),P(pr)) for n,sz,pr in BEERS_NA)
+    na=''.join('<div class="beer"><div class="beer-top"><span class="beer-n">%s</span></div>%s<div class="pr"><span data-s="%s">%s</span></div></div>'%(e(n),('<span class="beer-m">%s</span>'%e(m)) if m else '',e(sz),P(pr)) for n,m,sz,pr in BEERS_NA)
     beers='<div class="cols"><div><div class="cat"><h4>%s</h4>%s</div></div><div><div class="cat"><h4>%s</h4><p class="small" style="margin-top:.8rem">%s <strong>%s</strong>.</p></div><div class="cat"><h4>%s</h4>%s</div></div></div>'%(
         e(t['beer_draught']),dr,e(t['beer_gf']),e(t['beer_gf_p']),e(gfl),e(t['beer_na']),na)
     pdf=''.join('<a class="pdf" href="%salergenos/alergenos-%s-%s.pdf" target="_blank" rel="noopener">%s <b>%s</b></a>'%(pre,k if k!='plato' else 'por-plato',lang,e(l),t['all_pdf']) if k=='croquetas' else '<a class="pdf" href="%salergenos/alergenos-%s-%s.pdf" target="_blank" rel="noopener">%s <b>%s</b></a>'%(pre,'por-plato' if k=='plato' else 'por-alergeno',lang,e(l),t['all_pdf']) for k,l in t['all_links'])
     pills=''.join('<div class="pillar"><h3>%s</h3><p>%s</p></div>'%(e(a),e(b)) for a,b in t['pillars'])
-    tabs=[('menu','menu'),('beer','beer'),('wine','wine'),('allergens','allergens')]
+    tabs=[('menu','menu'),('craft-beer','beer'),('wine','wine'),('allergens','allergens')]
     tabhtml=''.join('<button class="tab" role="tab" id="tab-%s" aria-controls="%s" aria-selected="%s" type="button">%s</button>'%(i,i,'true' if n==0 else 'false',e(t['tabs'][k])) for n,(i,k) in enumerate(tabs))
     panels=('<div class="panel" role="tabpanel" id="menu" aria-labelledby="tab-menu"><h3>%s</h3>%s<p class="note">%s</p></div>'%(e(t['tabs']['menu']),menu,e(t['menu_note'])) if False else
       '<div class="panel" role="tabpanel" id="menu" aria-labelledby="tab-menu"><h3>%s</h3><p class="panel-tag">%s</p>%s</div>'%(e(t['tabs']['menu']),e(t['tagline']),menu)+
-      '<div class="panel" role="tabpanel" id="beer" aria-labelledby="tab-beer"><h3>%s</h3>%s</div>'%(e(t['beer_h']),beers)+
+      '<div class="panel" role="tabpanel" id="craft-beer" aria-labelledby="tab-craft-beer"><h3>%s</h3>%s</div>'%(e(t['beer_h']),beers)+
       '<div class="panel" role="tabpanel" id="wine" aria-labelledby="tab-wine"><h3>%s</h3><p class="panel-tag">%s</p>%s</div>'%(e(t['wine_h']),e(t['wine_tag']),wines)+
       '<div class="panel" role="tabpanel" id="allergens" aria-labelledby="tab-allergens"><h3>%s</h3><p>%s</p><div class="pdfs">%s</div></div>'%(e(t['all_h']),e(t['all_p']),pdf))
     hrs=''.join('<li><span>%s</span><span>%s</span></li>'%(e(a),e(b)) for a,b in t['hours_rows'])
@@ -91,7 +94,7 @@ def build(lang):
 <link rel="canonical" href="%(url)s">%(alts)s
 <meta property="og:type" content="website"><meta property="og:site_name" content="Estraperlo"><meta property="og:title" content="%(title)s"><meta property="og:description" content="%(desc)s"><meta property="og:locale" content="%(locale)s"><meta property="og:url" content="%(url)s"><meta property="og:image" content="%(og)s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="%(ogalt)s">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="%(og)s">
-<link rel="icon" type="image/png" sizes="32x32" href="%(pre)sassets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="%(pre)sassets/favicon-192.png"><link rel="apple-touch-icon" href="%(pre)sassets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png"><link rel="icon" type="image/png" sizes="144x144" href="/assets/favicon-144.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">%(ld)s</script></head>
 <body><a class="skip" href="#main">%(skip)s</a>
 <header><div class="wrap bar"><a class="brand" href="#top">Estraperlo</a><nav class="nav" id="nav" aria-label="Menu">%(nav)s</nav><div class="lang" role="group" aria-label="%(langlabel)s">%(langs)s</div><button class="burger" type="button" aria-label="%(menubtn)s" aria-expanded="false" aria-controls="nav">☰</button></div></header>
