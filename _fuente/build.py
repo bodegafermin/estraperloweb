@@ -64,10 +64,9 @@ def build(lang):
         prs=''.join('<span data-s="%s">%s</span>'%(S[i],P(v)) for i,v in enumerate(pr)) if pr else '<span data-s="">%s</span>'%P('[PENDIENTE: precios de %s]'%n)
         return '<div class="beer"><div class="beer-top"><span class="beer-n">%s%s</span></div><span class="beer-m">%s</span><div class="pr">%s</div></div>'%(e(n),('<span class="badge">%s</span>'%e(t['gf_tag'])) if gf and tag else '',P(meta),prs)
     dr=''.join(beer(n,mk,st,a,pr,gf) for n,mk,st,a,pr,gf in BEERS)
-    gfl=', '.join(b[0] for b in BEERS if b[5])
-    na=''.join('<div class="beer"><div class="beer-top"><span class="beer-n">%s</span></div>%s<div class="pr"><span data-s="%s">%s</span></div></div>'%(e(n),('<span class="beer-m">%s</span>'%e(m)) if m else '',e(sz),P(pr)) for n,m,sz,pr in BEERS_NA)
-    beers='<div class="cols"><div><div class="cat"><h4>%s</h4>%s</div></div><div><div class="cat"><h4>%s</h4><p class="small" style="margin-top:.8rem">%s <strong>%s</strong>.</p></div><div class="cat"><h4>%s</h4>%s</div></div></div>'%(
-        e(t['beer_draught']),dr,e(t['beer_gf']),e(t['beer_gf_p']),e(gfl),e(t['beer_na']),na)
+    na=''.join('<div class="it"><span class="it-n">%s<span class="wm in"> · %s</span></span><span class="it-p">%s</span></div>'%(e(n),e(' · '.join(x for x in [m,sz] if x)),P(pr)) for n,m,sz,pr in BEERS_NA)
+    beers='<div class="cols"><div><div class="cat"><h4>%s</h4>%s</div></div><div><div class="cat"><h4>%s</h4>%s</div></div></div>'%(
+        e(t['beer_draught']),dr,e(t['beer_na']),na)
     pdf=''.join('<a class="pdf" href="%salergenos/alergenos-%s-%s.pdf" target="_blank" rel="noopener">%s <b>%s</b></a>'%(pre,k if k!='plato' else 'por-plato',lang,e(l),t['all_pdf']) if k=='croquetas' else '<a class="pdf" href="%salergenos/alergenos-%s-%s.pdf" target="_blank" rel="noopener">%s <b>%s</b></a>'%(pre,'por-plato' if k=='plato' else 'por-alergeno',lang,e(l),t['all_pdf']) for k,l in t['all_links'])
     pills=''.join('<div class="pillar"><h3>%s</h3><p>%s</p></div>'%(e(a),e(b)) for a,b in t['pillars'])
     tabs=[('menu','menu'),('craft-beer','beer'),('wine','wine'),('allergens','allergens')]

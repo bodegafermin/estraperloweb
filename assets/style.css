@@ -171,3 +171,4 @@ footer a{color:var(--text)}
 .hero h1{font-size:clamp(2rem,6vw,4.2rem)}
 }
 .hero .wrap{text-shadow:0 1px 14px rgba(20,26,28,.75)}.hero .btn{text-shadow:none}
+.wm.in{display:inline;margin:0}
