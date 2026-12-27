@@ -2,6 +2,7 @@
 """python3 build.py  -> genera web/index.html (CA), web/es/index.html, web/en/index.html, sitemap.xml y robots.txt"""
 import os, re, json, html, sys
 from content import *
+from legal import LEGAL, HOLDER, A11Y
 ROOT=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 e=lambda s: html.escape(s,quote=False)
 IG='<svg class="ig" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
@@ -16,6 +17,26 @@ LINKS={'ca':{'ca':'./','es':'es/','en':'en/'},'es':{'ca':'../','es':'./','en':'.
 LINKS_LOCAL={'ca':{'ca':'index.html','es':'es/index.html','en':'en/index.html'},'es':{'ca':'../index.html','es':'index.html','en':'../en/index.html'},'en':{'ca':'../index.html','es':'../es/index.html','en':'index.html'}}
 def P(s):
     PENDING.extend(re.findall(r'\[PENDIENTE: .*?\]',s)); return pend(s)
+
+def widgets(lang):
+    a=A11Y[lang]
+    opts=''.join('<button type="button" data-a11y="%s"%s>%s</button>'%(k,' aria-pressed="false"' if k in ('contrast','links','font','motion') else '',e(a[k])) for k in ('bigger','smaller','contrast','links','font','motion','reset'))
+    man='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8" fill="currentColor"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5M12 15l-4 6M12 15l4 6"/></svg>'
+    up='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 12l7-7 7 7"/></svg>'
+    return '<div class="a11y"><div class="a11y-panel" id="a11y-panel" role="group" aria-label="%s" hidden>%s</div><button class="fab a11y-btn" type="button" aria-label="%s" title="%s" aria-expanded="false" aria-controls="a11y-panel">%s</button></div><a class="fab to-top" href="#top" aria-label="%s" title="%s">%s</a>'%(e(a['open']),opts,e(a['open']),e(a['open']),man,e(a['top']),e(a['top']),up)
+
+def legal_links(lang):
+    return '<p class="legal-links">%s</p>'%'<span aria-hidden="true">|</span>'.join('<a href="%s#%s">%s</a>'%('legal.html',i,e(n)) for i,n in zip(('avis','privacitat','cookies'),LEGAL[lang]['links']))
+
+def build_legal(lang):
+    L=LEGAL[lang]; t=T[lang]; pre='' if lang=='ca' else '../'
+    home='index.html' if LOCAL else './'
+    other={'ca':{'ca':'','es':'es/','en':'en/'},'es':{'ca':'../','es':'','en':'../en/'},'en':{'ca':'../','es':'../es/','en':''}}
+    langs=''.join('<a href="%slegal.html" hreflang="%s" lang="%s"%s>%s</a>'%(other[lang][l],l,l,' aria-current="page"' if l==lang else '',l.upper()) for l in LANGS)
+    data=dict(HOLDER,phone=BIZ['phone_display'],local=BIZ['street']+', '+BIZ['postal']+' '+BIZ['city'])
+    secs=''.join('<h2 id="%s">%s</h2>%s'%(i,e(n),''.join('<p>%s</p>'%P(x.format(**data)) for x in L[k])) for i,k,n in zip(('avis','privacitat','cookies'),('avis','priv','cook'),L['links']))
+    out='<!DOCTYPE html>\n<html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s · Estraperlo</title><meta name="theme-color" content="#2B3438"><link rel="stylesheet" href="%sassets/style.css"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"></head>\n<body><header id="top"><div class="wrap bar"><a class="brand" href="%s">Estraperlo</a><div class="lang" role="group" aria-label="%s">%s</div></div></header>\n<main class="wrap legal"><p><a href="%s">← %s</a></p>%s</main>\n<footer><div class="wrap">%s</div></footer>%s<script src="%sassets/app.js" defer></script></body></html>'%(t['html_lang'],e(L['links'][0]),pre,home,e(t['lang_label']),langs,home,e(L['back']),secs,legal_links(lang),widgets(lang),pre)
+    open(os.path.join(ROOT,t['path'],'legal.html'),'w',encoding='utf-8').write(out)
 
 def photo(key,lang,pre,eager=False):
     ph=PHOTOS[key]; st='style="--r:%s"'%ph['ratio']
@@ -107,8 +128,8 @@ def build(lang):
 <section id="local"><div class="wrap"><div class="sec-h"><p class="kicker">%(lk)s</p><h2>%(lh)s</h2><hr class="rule"></div><p class="intro">%(lp)s</p><div class="pillars">%(pills)s</div><div class="photos2">%(p1)s%(p2)s</div></div></section>
 <section id="carta" class="alt"><div class="wrap"><div class="sec-h"><p class="kicker">%(ck)s</p><h2>%(ch)s</h2><hr class="rule"></div><div class="tabs" role="tablist">%(tabs)s</div>%(panels)s<p class="price-note">%(pn)s</p><p class="allnote">%(cp)s</p></div></section>
 <section id="visita"><div class="wrap"><div class="sec-h"><p class="kicker">%(vk)s</p><h2>%(vh)s</h2><hr class="rule"></div><div class="visit-grid">%(fach)s<div class="info"><div><h3>%(hrh)s</h3><ul class="hrs">%(hrs)s</ul><p class="small">%(nores)s</p></div><div><h3>%(adh)s</h3><address>%(addr)s</address><div class="btns"><a class="btn primary" href="%(map)s" target="_blank" rel="noopener">%(mapbtn)s</a></div><h3 style="margin-top:2rem">%(coh)s</h3><p><a class="tel" href="tel:%(tel)s">%(telsvg)s%(phone)s</a></p>%(social)s</div></div></div>
-<div class="sister"><h3>%(sh)s</h3><p>%(sp)s <strong class="hl">%(shl)s</strong></p><div class="btns"><a class="btn" href="%(fermin)s" target="_blank" rel="noopener">%(sb)s</a><a class="btn" href="%(fmap)s" target="_blank" rel="noopener">%(fmapbtn)s</a></div>%(fsocial)s</div></div></section></main>
-<footer><div class="wrap"><span class="brand">Estraperlo</span><p>%(addr)s · <a class="tel" href="tel:%(tel)s">%(telsvg)s%(phone)s</a></p><p>%(foot)s</p>%(social)s</div></footer>
+<div class="sister"><h3>%(sh)s</h3><p>%(sp)s <strong class="hl">%(shl)s</strong></p><div class="btns sister-row"><a class="btn" href="%(fermin)s" target="_blank" rel="noopener">%(sb)s</a>%(fsocial)s<a class="btn" href="%(fmap)s" target="_blank" rel="noopener">%(fmapbtn)s</a></div></div></div></section></main>
+<footer><div class="wrap"><span class="brand">Estraperlo</span><p>%(addr)s · <a class="tel" href="tel:%(tel)s">%(telsvg)s%(phone)s</a></p><p>%(foot)s</p>%(social)s%(legal)s</div></footer>%(widgets)s
 <script src="%(pre)sassets/app.js" defer></script></body></html>'''%dict(
         lang=t['html_lang'],title=e(t['title']),desc=html.escape(t['desc']),fonts=fonts,pre=pre,url=url,alts=alts,locale=t['locale'],og=og,ogalt=html.escape(t['og_alt']),
         ld=json.dumps(ld,ensure_ascii=False,separators=(',',':')),skip=e(t['skip']),nav=nav,langlabel=e(t['lang_label']),langs=langs,menubtn=e(t['menu_btn']),
@@ -117,12 +138,12 @@ def build(lang):
         p1=photo('local1',lang,pre),p2=photo('local2',lang,pre),ck=e(t['carta_kicker']),ch=e(t['carta_h']),cp=re.sub(r'(aquí|here)\.$',r'<a href="#allergens">\1</a>.',e(t['carta_p'])),tabs=tabhtml,panels=panels,
         vk=e(t['visita_kicker']),vh=e(t['visita_h']),fach=photo('fachada',lang,pre).replace('class="photo','class="photo fachada'),hrh=e(t['hours_h']),hrs=hrs,nores=e(t['no_res']),
         adh=e(t['address_h']),map=BIZ['map'],mapbtn=e(t['map_btn']),coh=e(t['contact_h']),tel=BIZ['phone_tel'],phone=BIZ['phone_display'],telsvg=TEL,social=social('Estraperlo',BIZ),fsocial=social('Bodega Fermin',FERMIN_BIZ),fmap=html.escape(FERMIN_BIZ['map']),fmapbtn=e(t['sister_map']),
-        sh=e(t['sister_h']),sp=e(t['sister_p']),shl=e(t['sister_hl']),fermin=FERMIN[lang],sb=e(t['sister_btn']),foot=e(t['footer']),pn=e(t['price_note']))
+        sh=e(t['sister_h']),sp=e(t['sister_p']),shl=e(t['sister_hl']),fermin=FERMIN[lang],sb=e(t['sister_btn']),foot=e(t['footer']),pn=e(t['price_note']),legal=legal_links(lang),widgets=widgets(lang))
     path=os.path.join(ROOT,t['path'],'index.html'); os.makedirs(os.path.dirname(path),exist_ok=True)
     open(path,'w',encoding='utf-8').write(out); return path,len(out.encode())
 
 for l in LANGS:
-    p,n=build(l); print(os.path.relpath(p,ROOT),round(n/1024,1),'KB')
+    build_legal(l); p,n=build(l); print(os.path.relpath(p,ROOT),round(n/1024,1),'KB')
 sm=''.join('<url><loc>%s/%s</loc>%s</url>'%(DOMAIN,T[l]['path'],''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s/%s"/>'%(x,DOMAIN,T[x]['path']) for x in LANGS)+'<xhtml:link rel="alternate" hreflang="x-default" href="%s/"/>'%DOMAIN) for l in LANGS)
 open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">%s</urlset>\n'%sm)
 open(os.path.join(ROOT,'robots.txt'),'w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n'%DOMAIN)

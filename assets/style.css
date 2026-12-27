@@ -180,3 +180,34 @@ footer a{color:var(--text)}
 .soc.instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
 .soc.facebook{background:#1877F2}
 footer .social{justify-content:center}
+
+/* botones bajo Bodega Fermin */
+.sister-row{align-items:center}
+.sister-row .social{margin:0}
+@media(max-width:639px){.sister-row{flex-direction:column;align-items:stretch}.sister-row .social{justify-content:center}}
+/* pie legal */
+footer{padding-bottom:6rem}
+.legal-links{display:flex;justify-content:center;flex-wrap:nowrap;gap:.5rem;white-space:nowrap;margin-top:1.2rem!important;font-size:clamp(.66rem,2.9vw,.82rem)}
+.legal{max-width:46rem;padding:2rem 0 3rem}
+.legal h2{font-size:1.5rem;margin:2.2rem 0 .8rem}
+.legal p{overflow-wrap:anywhere}
+/* accesibilidad y volver arriba */
+.fab{position:fixed;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:60;width:3rem;height:3rem;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--accent);background:var(--bg);color:var(--text);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);padding:0}
+.a11y-btn{left:1rem}
+.to-top{right:1rem}
+.js .to-top{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.js .to-top.show{opacity:1;visibility:visible}
+.a11y-panel{position:fixed;left:1rem;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px));z-index:61;display:grid;gap:.35rem;width:min(16rem,calc(100vw - 2rem));max-height:calc(100vh - 9rem);overflow:auto;padding:.7rem;background:var(--surface);border:1px solid var(--accent);border-radius:6px}
+.a11y-panel[hidden]{display:none}
+.a11y-panel button{font:600 .88rem var(--sans);text-align:left;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:.6rem .7rem;cursor:pointer}
+.a11y-panel button[aria-pressed=true]{background:var(--accent);color:#1E2629}
+html:not(.js) .a11y{display:none}
+html.a-contrast{--bg:#000;--surface:#000;--surface-2:#000;--text:#fff;--muted:#fff;--accent:#FFE45C;--accent-hi:#FFF09A;--line:#fff}
+.a-contrast header{background:#000}
+.a-contrast .hero-bg,.a-contrast .hero::after{display:none}
+.a-contrast .hero{padding-top:3rem}
+.a-links a{text-decoration:underline!important}
+.a-font{--serif:Verdana,Arial,sans-serif;--sans:Verdana,Arial,sans-serif}
+.a-font *{letter-spacing:normal!important;font-style:normal!important}
+html.a-motion{scroll-behavior:auto}
+.a-motion *{transition:none!important;animation:none!important}
