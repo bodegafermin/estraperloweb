@@ -5,6 +5,10 @@ from content import *
 ROOT=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 e=lambda s: html.escape(s,quote=False)
 IG='<svg class="ig" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+FB='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.6 1.6-1.6h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.6V13h2.7v8z"/></svg>'
+TEL='<svg class="tel-i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
+def social(name,d):
+    return '<div class="social">%s</div>'%''.join('<a class="soc %s" href="%s" target="_blank" rel="noopener" aria-label="%s de %s" title="%s de %s">%s</a>'%(k,d[k],n,name,n,name,i) for k,n,i in [('instagram','Instagram',IG.replace('width="20" height="20"','width="22" height="22"')),('facebook','Facebook',FB)])
 def pend(s): return re.sub(r'\[PENDIENTE: (.*?)\]',lambda m:'<span class="pend">[PENDIENTE: %s]</span>'%m.group(1),e(s))
 PENDING=[]
 LOCAL='--local' in sys.argv   # python3 build.py --local  -> enlaces a index.html para abrir en Finder (file://)
@@ -78,7 +82,7 @@ def build(lang):
       '<div class="panel" role="tabpanel" id="allergens" aria-labelledby="tab-allergens"><h3>%s</h3><p>%s</p><div class="pdfs">%s</div></div>'%(e(t['all_h']),e(t['all_p']),pdf))
     hrs=''.join('<li><span>%s</span><span>%s</span></li>'%(e(a),e(b)) for a,b in t['hours_rows'])
     ld={"@context":"https://schema.org","@type":"Restaurant","name":"Estraperlo","url":url,"inLanguage":lang,"description":t['desc'],
-        "image":DOMAIN+"/assets/og-image.jpg","logo":DOMAIN+"/assets/logo.png","telephone":BIZ['phone_tel'],"sameAs":[BIZ['instagram']],"hasMap":BIZ['map'],
+        "image":DOMAIN+"/assets/og-image.jpg","logo":DOMAIN+"/assets/logo.png","telephone":BIZ['phone_tel'],"sameAs":[BIZ['instagram'],BIZ['facebook']],"hasMap":BIZ['map'],
         "servesCuisine":["Catalan","Tapas","Market cuisine"],"priceRange":"€€","acceptsReservations":False,"hasMenu":url+"#menu",
         "address":{"@type":"PostalAddress","streetAddress":BIZ['street'],"postalCode":BIZ['postal'],"addressLocality":BIZ['city'],"addressCountry":"ES"},
         "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":d,"opens":o,"closes":c} for d,o,c in BIZ['hours']]}
@@ -102,9 +106,9 @@ def build(lang):
 <div class="hero-meta"><span><span class="dot"></span><span id="open-now" data-open="%(o)s" data-closed="%(c)s" data-closes="%(cl)s" data-opens="%(op)s">%(hh)s</span></span><span>%(addr)s</span></div></div></div></section>
 <section id="local"><div class="wrap"><div class="sec-h"><p class="kicker">%(lk)s</p><h2>%(lh)s</h2><hr class="rule"></div><p class="intro">%(lp)s</p><div class="pillars">%(pills)s</div><div class="photos2">%(p1)s%(p2)s</div></div></section>
 <section id="carta" class="alt"><div class="wrap"><div class="sec-h"><p class="kicker">%(ck)s</p><h2>%(ch)s</h2><hr class="rule"></div><div class="tabs" role="tablist">%(tabs)s</div>%(panels)s<p class="price-note">%(pn)s</p><p class="allnote">%(cp)s</p></div></section>
-<section id="visita"><div class="wrap"><div class="sec-h"><p class="kicker">%(vk)s</p><h2>%(vh)s</h2><hr class="rule"></div><div class="visit-grid">%(fach)s<div class="info"><div><h3>%(hrh)s</h3><ul class="hrs">%(hrs)s</ul><p class="small">%(nores)s</p></div><div><h3>%(adh)s</h3><address>%(addr)s</address><div class="btns"><a class="btn primary" href="%(map)s" target="_blank" rel="noopener">%(mapbtn)s</a></div><h3 style="margin-top:2rem">%(coh)s</h3><p><a href="tel:%(tel)s">%(phone)s</a><br><a class="iglink" href="%(ig)s" target="_blank" rel="noopener">%(igsvg)s%(igh)s</a></p></div></div></div>
-<div class="sister"><h3>%(sh)s</h3><p>%(sp)s <strong class="hl">%(shl)s</strong></p><a class="btn" href="%(fermin)s" target="_blank" rel="noopener">%(sb)s</a></div></div></section></main>
-<footer><div class="wrap"><span class="brand">Estraperlo</span><p>%(addr)s · <a href="tel:%(tel)s">%(phone)s</a></p><p>%(foot)s</p><p class="foot-ig"><a class="iglink" href="%(ig)s" target="_blank" rel="noopener">%(igsvg)s%(igh)s</a></p></div></footer>
+<section id="visita"><div class="wrap"><div class="sec-h"><p class="kicker">%(vk)s</p><h2>%(vh)s</h2><hr class="rule"></div><div class="visit-grid">%(fach)s<div class="info"><div><h3>%(hrh)s</h3><ul class="hrs">%(hrs)s</ul><p class="small">%(nores)s</p></div><div><h3>%(adh)s</h3><address>%(addr)s</address><div class="btns"><a class="btn primary" href="%(map)s" target="_blank" rel="noopener">%(mapbtn)s</a></div><h3 style="margin-top:2rem">%(coh)s</h3><p><a class="tel" href="tel:%(tel)s">%(telsvg)s%(phone)s</a></p>%(social)s</div></div></div>
+<div class="sister"><h3>%(sh)s</h3><p>%(sp)s <strong class="hl">%(shl)s</strong></p><div class="btns"><a class="btn" href="%(fermin)s" target="_blank" rel="noopener">%(sb)s</a><a class="btn" href="%(fmap)s" target="_blank" rel="noopener">%(fmapbtn)s</a></div>%(fsocial)s</div></div></section></main>
+<footer><div class="wrap"><span class="brand">Estraperlo</span><p>%(addr)s · <a class="tel" href="tel:%(tel)s">%(telsvg)s%(phone)s</a></p><p>%(foot)s</p>%(social)s</div></footer>
 <script src="%(pre)sassets/app.js" defer></script></body></html>'''%dict(
         lang=t['html_lang'],title=e(t['title']),desc=html.escape(t['desc']),fonts=fonts,pre=pre,url=url,alts=alts,locale=t['locale'],og=og,ogalt=html.escape(t['og_alt']),
         ld=json.dumps(ld,ensure_ascii=False,separators=(',',':')),skip=e(t['skip']),nav=nav,langlabel=e(t['lang_label']),langs=langs,menubtn=e(t['menu_btn']),
@@ -112,7 +116,7 @@ def build(lang):
         addr=e(BIZ['street']+', '+BIZ['postal']+' '+BIZ['city']),herobg=hero_bg(lang,pre),herocls='' if PHOTOS['hero']['file'] else ' nophoto',lk=e(t['local_kicker']),lh=e(t['local_h']),lp=e(t['local_p']),pills=pills,
         p1=photo('local1',lang,pre),p2=photo('local2',lang,pre),ck=e(t['carta_kicker']),ch=e(t['carta_h']),cp=re.sub(r'(aquí|here)\.$',r'<a href="#allergens">\1</a>.',e(t['carta_p'])),tabs=tabhtml,panels=panels,
         vk=e(t['visita_kicker']),vh=e(t['visita_h']),fach=photo('fachada',lang,pre).replace('class="photo','class="photo fachada'),hrh=e(t['hours_h']),hrs=hrs,nores=e(t['no_res']),
-        adh=e(t['address_h']),map=BIZ['map'],mapbtn=e(t['map_btn']),coh=e(t['contact_h']),tel=BIZ['phone_tel'],phone=BIZ['phone_display'],ig=BIZ['instagram'],igsvg=IG,igh=BIZ['instagram_handle'],
+        adh=e(t['address_h']),map=BIZ['map'],mapbtn=e(t['map_btn']),coh=e(t['contact_h']),tel=BIZ['phone_tel'],phone=BIZ['phone_display'],telsvg=TEL,social=social('Estraperlo',BIZ),fsocial=social('Bodega Fermin',FERMIN_BIZ),fmap=html.escape(FERMIN_BIZ['map']),fmapbtn=e(t['sister_map']),
         sh=e(t['sister_h']),sp=e(t['sister_p']),shl=e(t['sister_hl']),fermin=FERMIN[lang],sb=e(t['sister_btn']),foot=e(t['footer']),pn=e(t['price_note']))
     path=os.path.join(ROOT,t['path'],'index.html'); os.makedirs(os.path.dirname(path),exist_ok=True)
     open(path,'w',encoding='utf-8').write(out); return path,len(out.encode())

@@ -10,6 +10,12 @@ DOMAIN = "https://estraperlobarceloneta.com"
 LANGS = ["ca", "es", "en"]
 FERMIN = {"ca": "https://bodegafermin.com/", "es": "https://bodegafermin.com/es/", "en": "https://bodegafermin.com/en/"}
 
+FERMIN_BIZ = {
+    "instagram": "https://www.instagram.com/bodegafermin/",
+    "facebook": "https://www.facebook.com/bodegafermin",
+    "map": "https://www.google.com/maps/search/?api=1&query=Bodega+Fermin%2C+Carrer+de+Sant+Carles+18%2C+08003+Barcelona",
+}
+
 BIZ = {
     "name": "Estraperlo",
     "street": "Carrer de l'Atlàntida, 65",
@@ -18,6 +24,7 @@ BIZ = {
     "phone_display": "659 000 155",
     "phone_tel": "+34659000155",
     "instagram": "https://www.instagram.com/estraperlobarceloneta/",
+    "facebook": "https://www.facebook.com/estraperlobarceloneta",
     "instagram_handle": "@estraperlobarceloneta",
     "map": "https://maps.app.goo.gl/8FtVVva6acVKcaTC7",
     # (días schema.org, abre, cierra, [día índice 0=lunes])
@@ -86,7 +93,8 @@ T = {
     "contact_h": "Contacte",
     "address_h": "Adreça",
     "no_res": "No treballem amb reserves: vine quan vulguis.",
-    "map_btn": "Obrir al mapa",
+    "map_btn": "Obrir a Google Maps",
+    "sister_map": "Obrir a Google Maps Bodega Fermin",
     "sister_h": "A 50 metres: Bodega Fermin",
     "sister_p": "El nostre altre local, al carrer de Sant Carles, 18.",
     "sister_hl": "Cervesa Artesana & Vermut & Vins & Gins & Tapes, Platets i Conserves.",
@@ -138,7 +146,8 @@ T = {
     "contact_h": "Contacto",
     "address_h": "Dirección",
     "no_res": "No trabajamos con reservas: ven cuando quieras.",
-    "map_btn": "Abrir en el mapa",
+    "map_btn": "Abrir en Google Maps",
+    "sister_map": "Abrir en Google Maps Bodega Fermin",
     "sister_h": "A 50 metros: Bodega Fermin",
     "sister_p": "Nuestro otro local, en la calle de Sant Carles, 18.",
     "sister_hl": "Cerveza artesanal & Vermut & Vinos & Gins & Tapas, Platillos y Conservas.",
@@ -190,7 +199,8 @@ T = {
     "contact_h": "Contact",
     "address_h": "Address",
     "no_res": "We don't take reservations: just drop by.",
-    "map_btn": "Open in maps",
+    "map_btn": "Open in Google Maps",
+    "sister_map": "Open Bodega Fermin in Google Maps",
     "sister_h": "50 metres away: Bodega Fermin",
     "sister_p": "Our other venue, on Carrer de Sant Carles, 18.",
     "sister_hl": "Craft beer & Vermouth & Wines & Gins & Tapas, Small plates and Tinned seafood.",

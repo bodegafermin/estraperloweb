@@ -172,3 +172,11 @@ footer a{color:var(--text)}
 }
 .hero .wrap{text-shadow:0 1px 14px rgba(20,26,28,.75)}.hero .btn{text-shadow:none}
 .wm.in{display:inline;margin:0}
+
+.tel{display:inline-flex;align-items:center;gap:.45rem}
+.social{display:flex;gap:.8rem;margin-top:1rem}
+.social .soc{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:50%;color:#fff}
+.social .soc svg{margin:0}
+.soc.instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.soc.facebook{background:#1877F2}
+footer .social{justify-content:center}
