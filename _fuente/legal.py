@@ -1,18 +1,18 @@
 # -*- coding: utf-8 -*-
 """Textos legales (CA/ES/EN). Rellena los [PENDIENTE: ...] y ejecuta python3 build.py"""
 HOLDER = {
-    "name": "[PENDIENTE: nombre o razón social del titular]",
-    "nif": "[PENDIENTE: NIF/CIF]",
-    "address": "[PENDIENTE: domicilio del titular]",
-    "email": "[PENDIENTE: email de contacto]",
-    "registry": "[PENDIENTE: datos del Registro Mercantil, solo si es una sociedad]",
+    "name": "360 Serveis Empresarials, S.L.",
+    "nif": "B60574191",
+    "address": "C/ Sant Carles, 18, 08003 Barcelona",
+    "email": "elpuntimig@gmail.com",
+    "registry": "",
 }
 LEGAL = {
 "ca": {
  "links": ("Avís Legal", "Política de Privacitat", "Política de Cookies"),
  "back": "Tornar a la web",
  "avis": [
-  "Titular del web: {name}, NIF {nif}, amb domicili a {address}. Correu: {email}. Telèfon: {phone}. {registry}",
+  "Titular del web: {name}, NIF {nif}, amb domicili a {address}. Correu: {email}. Telèfon: {phone}.{registry}",
   "Establiment: Estraperlo, {local}. Domini: estraperlobarceloneta.com. Allotjament: Cloudflare, Inc.",
   "Aquest web informa sobre el local, la carta i els horaris. Els preus inclouen l'IVA i poden canviar; val el preu vigent al local.",
   "Els textos, les fotografies i el logotip són del titular o s'utilitzen amb permís. No es poden reproduir sense autorització. No responem dels continguts de webs externs enllaçats.",
@@ -31,7 +31,7 @@ LEGAL = {
  "links": ("Aviso Legal", "Política de Privacidad", "Política de Cookies"),
  "back": "Volver a la web",
  "avis": [
-  "Titular de la web: {name}, NIF {nif}, con domicilio en {address}. Correo: {email}. Teléfono: {phone}. {registry}",
+  "Titular de la web: {name}, NIF {nif}, con domicilio en {address}. Correo: {email}. Teléfono: {phone}.{registry}",
   "Establecimiento: Estraperlo, {local}. Dominio: estraperlobarceloneta.com. Alojamiento: Cloudflare, Inc.",
   "Esta web informa sobre el local, la carta y los horarios. Los precios incluyen IVA y pueden cambiar; vale el precio vigente en el local.",
   "Los textos, fotografías y logotipo son del titular o se usan con permiso. No pueden reproducirse sin autorización. No respondemos de los contenidos de webs externas enlazadas.",
@@ -50,7 +50,7 @@ LEGAL = {
  "links": ("Legal Notice", "Privacy Policy", "Cookie Policy"),
  "back": "Back to the website",
  "avis": [
-  "Website owner: {name}, tax ID {nif}, registered at {address}. Email: {email}. Phone: {phone}. {registry}",
+  "Website owner: {name}, tax ID {nif}, registered at {address}. Email: {email}. Phone: {phone}.{registry}",
   "Venue: Estraperlo, {local}. Domain: estraperlobarceloneta.com. Hosting: Cloudflare, Inc.",
   "This website gives information about the venue, menu and opening hours. Prices include VAT and may change; the price in force at the venue applies.",
   "Texts, photographs and logo belong to the owner or are used with permission and may not be reproduced without authorisation. We are not responsible for the content of linked external sites.",
