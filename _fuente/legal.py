@@ -12,7 +12,7 @@ LEGAL = {
  "links": ("Avís Legal", "Política de Privacitat", "Política de Cookies"),
  "back": "Tornar a la web",
  "avis": [
-  "Titular del web: {name}, NIF {nif}, amb domicili a {address}. Correu: {email}. Telèfon: {phone}. Inscrita al Registre Mercantil de Barcelona: registre 2.368, tom 28.755, foli 33, full B-113.564.",
+  "Titular del web: {name}, NIF {nif}, amb domicili a {address}. Correu: {email}. Telèfon: {phone}. Registre Mercantil de Barcelona · Tom 28.755, foli 33, full B-113.564",
   "Establiment: Estraperlo, {local}. Domini: estraperlobarceloneta.com. Allotjament: Cloudflare, Inc.",
   "Aquest web informa sobre el local, la carta i els horaris. Els preus inclouen l'IVA i poden canviar; val el preu vigent al local.",
   "Els textos, les fotografies i el logotip són del titular o s'utilitzen amb permís. No es poden reproduir sense autorització. No responem dels continguts de webs externs enllaçats.",
@@ -31,7 +31,7 @@ LEGAL = {
  "links": ("Aviso Legal", "Política de Privacidad", "Política de Cookies"),
  "back": "Volver a la web",
  "avis": [
-  "Titular de la web: {name}, NIF {nif}, con domicilio en {address}. Correo: {email}. Teléfono: {phone}. Inscrita en el Registro Mercantil de Barcelona: registro 2.368, tomo 28.755, folio 33, hoja B-113.564.",
+  "Titular de la web: {name}, NIF {nif}, con domicilio en {address}. Correo: {email}. Teléfono: {phone}. Registro Mercantil de Barcelona · Tomo 28.755, folio 33, hoja B-113.564",
   "Establecimiento: Estraperlo, {local}. Dominio: estraperlobarceloneta.com. Alojamiento: Cloudflare, Inc.",
   "Esta web informa sobre el local, la carta y los horarios. Los precios incluyen IVA y pueden cambiar; vale el precio vigente en el local.",
   "Los textos, fotografías y logotipo son del titular o se usan con permiso. No pueden reproducirse sin autorización. No respondemos de los contenidos de webs externas enlazadas.",
@@ -50,7 +50,7 @@ LEGAL = {
  "links": ("Legal Notice", "Privacy Policy", "Cookie Policy"),
  "back": "Back to the website",
  "avis": [
-  "Website owner: {name}, tax ID {nif}, registered at {address}. Email: {email}. Phone: {phone}. Registered with the Barcelona Commercial Registry: register 2.368, volume 28.755, folio 33, sheet B-113.564.",
+  "Website owner: {name}, tax ID {nif}, registered at {address}. Email: {email}. Phone: {phone}. Barcelona Commercial Registry · Volume 28.755, folio 33, sheet B-113.564",
   "Venue: Estraperlo, {local}. Domain: estraperlobarceloneta.com. Hosting: Cloudflare, Inc.",
   "This website gives information about the venue, menu and opening hours. Prices include VAT and may change; the price in force at the venue applies.",
   "Texts, photographs and logo belong to the owner or are used with permission and may not be reproduced without authorisation. We are not responsible for the content of linked external sites.",
